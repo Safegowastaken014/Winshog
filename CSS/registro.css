@@ -1,0 +1,266 @@
+:root {
+  --bg: #121214;
+  --white: #fefdfd;
+  --red: #e8010f;
+  --muted: #aaa7aa;
+  --panel: rgba(18, 18, 20, .92);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 30px 0;
+}
+
+/* ---------- Fondo de videojuegos ---------- */
+.game-wall {
+  position: fixed;
+  inset: -18vh -5vw;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  transform: rotate(-7deg) scale(1.12);
+  opacity: .48;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.game-column {
+  height: 140vh;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.game-track {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  will-change: transform;
+}
+
+.game-column.down .game-track {
+  animation: move-down 28s linear infinite;
+}
+
+.game-column.up .game-track {
+  animation: move-up 28s linear infinite;
+}
+
+.game-track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  background: #121214;
+}
+
+@keyframes move-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes move-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* ---------- Oscurecer fondo ---------- */
+.shade {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18,18,20,.78), rgba(18,18,20,.48) 50%, rgba(18,18,20,.78)),
+    linear-gradient(0deg, rgba(18,18,20,.76), rgba(18,18,20,.48));
+  pointer-events: none;
+}
+
+/* ---------- Tarjeta de registro ---------- */
+.register-card {
+  position: relative;
+  z-index: 1;
+  width: min(440px, calc(100vw - 36px));
+  padding: 32px 38px;
+  background: var(--panel);
+  border: 1px solid rgba(254,253,253,.12);
+  box-shadow: 0 24px 80px rgba(0,0,0,.48);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  max-width: min(190px, 70%);
+  height: 65px;
+  object-fit: contain;
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: clamp(25px, 4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.subtitle {
+  margin: 0 0 25px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ---------- Campos ---------- */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #454549;
+  border-radius: 0;
+  outline: none;
+  background: #252529;
+  color: var(--white);
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(232,1,15,.18);
+}
+
+/* ---------- Términos ---------- */
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 22px;
+}
+
+.terms input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.terms label {
+  color: #d0cdd0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ---------- Botón ---------- */
+.submit {
+  width: 100%;
+  min-height: 49px;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  color: var(--white);
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.submit:hover {
+  background: #c9000c;
+  transform: translateY(-1px);
+}
+
+.submit:active {
+  transform: translateY(0);
+}
+
+/* ---------- Enlaces y mensajes ---------- */
+a {
+  color: #d7d4d7;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+.bottom {
+  margin: 22px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.bottom a {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.message {
+  min-height: 16px;
+  margin: 12px 0 0;
+  color: #ff6b73;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  .game-wall {
+    grid-template-columns: repeat(2, 100vw);
+    gap: 12px;
+  }
+
+  .register-card {
+    padding: 28px 24px;
+  }
+
+  .brand img {
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-track {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}

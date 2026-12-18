@@ -1,0 +1,148 @@
+/* ---------- Carrusel de juegos (35% de la pantalla) ---------- */
+.hero {
+  position: relative;
+  height: 35vh;
+  min-height: 230px;
+  overflow: hidden;
+}
+
+.slide-juego {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 40px 34px;
+}
+
+.slide-juego.activa {
+  opacity: 1;
+}
+
+.slide-juego::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 12, 0.9), rgba(10, 10, 12, 0.1) 70%);
+}
+
+.slide-juego > * {
+  position: relative;
+}
+
+.slide-juego h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin-bottom: 6px;
+}
+
+.slide-juego p {
+  max-width: 520px;
+  font-size: 15px;
+  color: #dcdce2;
+}
+
+.puntos {
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+  display: flex;
+  gap: 7px;
+  z-index: 2;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.punto.activa {
+  background: var(--rojo);
+}
+
+/* ---------- Juegos destacados ---------- */
+main {
+  flex: 1;
+  padding: 30px 40px;
+}
+
+main h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--borde-suave);
+  display: flex;
+  flex-direction: column;
+}
+
+.portada {
+  height: 130px;
+}
+
+.cuerpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cuerpo h3 {
+  font-size: 17px;
+}
+
+.cuerpo p {
+  font-size: 13px;
+  color: var(--suave);
+  flex: 1;
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.precio {
+  font-weight: bold;
+}
+
+.boton-peq {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.ver-mas {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  .slide-juego {
+    padding: 0 16px 30px;
+  }
+
+  .puntos {
+    right: 16px;
+  }
+
+  main {
+    padding: 24px 16px;
+  }
+}

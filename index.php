@@ -1,4 +1,10 @@
-<?php session_start(); ?>
+<?php
+session_start();
+if (isset($_SESSION['usuario_id'])) {
+    header('Location: principal.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -22,12 +28,8 @@
     </div>
 
     <div class="botones">
-      <?php if ($logueado): ?>
-        <a href="perfil.php" class="boton rojo">Mi perfil</a>
-      <?php else: ?>
-        <a href="registro.php" class="boton rojo">Registrarse</a>
-        <a href="inicioSesion.php" class="boton borde">Iniciar sesión</a>
-      <?php endif; ?>
+      <a href="registro.php" class="boton rojo">Registrarse</a>
+      <a href="inicioSesion.php" class="boton borde">Iniciar sesión</a>
     </div>
   </main>
 
@@ -41,7 +43,7 @@
       slides[actual].classList.remove("activa");
       actual = (actual + 1) % slides.length;
       slides[actual].classList.add("activa");
-    }, 3000); // cada 3 segundos
+    }, 3000);
   </script>
 
 </body>
